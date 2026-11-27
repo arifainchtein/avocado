@@ -1,0 +1,54 @@
+{
+    "Homeobox Definition Type": "FieldPacketReceiver",
+    "Homeobox Name": "Field Packet Receiver",
+    "Display Name": "Field Packet Receiver",
+    "Description": "Receives field packets from Paula and other field tools (a zip with manifest.json, data, note and photos) on its own listener; in the Async Cycle it checks each sender's TOTP code through the mother microcontroller (Annabelle's ESP32, VerifyUserCode) and ingests the packet through the Ingest Field Packets mutation; SoilVisit packets become plant records",
+    "Category": "Microcontrollers",
+    "Requires": [],
+    "Processing Queue Position": 6,
+    "Listen Port": 8095,
+    "Field Packets Directory": "/home/pi/Teleonome/FieldPackets",
+    "Accepted Packet Types": "SoilVisit",
+    "Secret File": "",
+    "Maximum Packet Megabytes": 20,
+    "Prepare Evaluation Position": 1,
+    "Ingest Evaluation Position": 5,
+    "Configurable": [
+        {
+            "Name": "Processing Queue Position",
+            "Value Type": "int",
+            "Required": true,
+            "Default": 6
+        },
+        {
+            "Name": "Listen Port",
+            "Value Type": "int",
+            "Required": true,
+            "Default": 8095
+        },
+        {
+            "Name": "Field Packets Directory",
+            "Value Type": "String",
+            "Required": true,
+            "Default": "/home/pi/Teleonome/FieldPackets"
+        },
+        {
+            "Name": "Accepted Packet Types",
+            "Value Type": "String",
+            "Required": true,
+            "Default": "SoilVisit"
+        },
+        {
+            "Name": "Secret File",
+            "Value Type": "String",
+            "Required": false,
+            "Default": ""
+        },
+        {
+            "Name": "Maximum Packet Megabytes",
+            "Value Type": "int",
+            "Required": false,
+            "Default": 20
+        }
+    ]
+}

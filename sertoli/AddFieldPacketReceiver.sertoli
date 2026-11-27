@@ -1,0 +1,9 @@
+{
+    "Description": "Field Packet Receiver (2026-11-27). Adds the Field Packet Receiver Controller (framework FieldPacketReceiverMicroController): its own HTTP listener on port 8095 receives field packets - a zip with manifest.json (Packet Type, Packet Version, Packet Id, Sender, Created, Files with SHA-256), the data, a note and photos - from Paula and other field tools, keeps them in an inbox with the sender's TOTP code, independently of the pulse. The post-pulse action Field Packet Receiver Prepare Ingest raises the State mutation Ingest Field Packets, which the Async Cycle runs through the action Field Packet Receiver Ingest (the same shape as the SFTP Publisher), and the inbox is ingested there: first each code is checked through the mother microcontroller (Annabelle's ESP32 holds the customer's secret, VerifyUserCode - at most 2 wrong codes an hour, so the ESP32's lockout is never reached), then SoilVisit packets become plant records on disk, and the denome gets only one dene per record in Purpose:Field Records - that it exists and where to get it. First used to fertilize Annabelle.",
+    "Containers": [],
+    "HomeBoxDefinitions": {
+        "Components": [
+            "FieldPacketReceiver.mcu"
+        ]
+    }
+}

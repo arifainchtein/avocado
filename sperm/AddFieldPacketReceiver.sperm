@@ -1,0 +1,544 @@
+{"Sperm": {
+    "Purpose": {
+        "Teleonome Name": "Annabelle",
+        "Description": "Field Packet Receiver (2026-11-27). Adds the Field Packet Receiver Controller (framework FieldPacketReceiverMicroController): its own HTTP listener on port 8095 receives field packets - a zip with manifest.json (Packet Type, Packet Version, Packet Id, Sender, Created, Files with SHA-256), the data, a note and photos - from Paula and other field tools, keeps them in an inbox with the sender's TOTP code, independently of the pulse. The post-pulse action Field Packet Receiver Prepare Ingest raises the State mutation Ingest Field Packets, which the Async Cycle runs through the action Field Packet Receiver Ingest (the same shape as the SFTP Publisher), and the inbox is ingested there: first each code is checked through the mother microcontroller (Annabelle's ESP32 holds the customer's secret, VerifyUserCode - at most 2 wrong codes an hour, so the ESP32's lockout is never reached), then SoilVisit packets become plant records on disk, and the denome gets only one dene per record in Purpose:Field Records - that it exists and where to get it. First used to fertilize Annabelle.",
+        "Purpose Type": "Mutate"
+    },
+    "Hypothalamus": {
+        "Mutations": [],
+        "Actions": [{
+            "Target": "@Egg:Mutations",
+            "Dene Type": "Create Mutation",
+            "DeneWords": [
+                {
+                    "Required": true,
+                    "Value": true,
+                    "Name": "Active",
+                    "Value Type": "boolean"
+                },
+                {
+                    "Required": true,
+                    "Value": 2,
+                    "Name": "Execution Position",
+                    "Value Type": "int"
+                },
+                {
+                    "Required": true,
+                    "Value": "Pre Homebox Insertion",
+                    "Name": "Execution Point",
+                    "Value Type": "int"
+                },
+                {
+                    "Required": true,
+                    "Value": "Ingest Field Packets",
+                    "Name": "Mutation Name",
+                    "Value Type": "String"
+                },
+                {
+                    "Required": true,
+                    "Value": "State",
+                    "Name": "Mutation Type",
+                    "Value Type": "String"
+                },
+                {
+                    "Required": true,
+                    "Value": "Immediate",
+                    "Name": "Execution Mode",
+                    "Value Type": "String"
+                }
+            ],
+            "Name": "Ingest Field Packets"
+        }],
+        "Homeoboxes": [{
+            "Denes": [
+                {
+                    "Target": "",
+                    "Dene Type": "HomeoBox Metadata",
+                    "DeneWords": [
+                        {
+                            "Required": true,
+                            "Value": "27112026_1013",
+                            "Name": "Created On",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "Value": "Receives field packets (zip + manifest.json) and, in the Async Cycle, checks their TOTP codes through the mother microcontroller and ingests them",
+                            "Name": "Description",
+                            "Value Type": "String"
+                        }
+                    ],
+                    "Name": "Meta Data"
+                },
+                {
+                    "Target": "@Egg:Internal:Components",
+                    "Dene Type": "Microcontroller",
+                    "DeneWords": [
+                        {
+                            "Required": true,
+                            "Value": 6,
+                            "Name": "Processing Queue Position",
+                            "Value Type": "int"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Microcontroller Processing Class Name",
+                            "Value": "com.teleonome.framework.microcontroller.fieldpacketreceiver.FieldPacketReceiverMicroController",
+                            "Name": "Field Packet Receiver Controller Class Name",
+                            "Value Type": "String"
+                        },
+                        {
+                            "Required": true,
+                            "Value": "Field Packet Receiver Controller",
+                            "Name": "Codon",
+                            "Value Type": "String"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Microcontroller Config Parameter List",
+                            "Value": "@Egg:Internal:Components:Field Packet Receiver Controller Config Parameter List",
+                            "Name": "Field Packet Receiver Controller Config Parameter List",
+                            "Value Type": "String"
+                        }
+                    ],
+                    "Name": "Field Packet Receiver Controller"
+                },
+                {
+                    "Target": "@Egg:Internal:Components",
+                    "Dene Type": "Microcontroller Config Parameter List",
+                    "DeneWords": [
+                        {
+                            "Required": true,
+                            "Value": "Field Packet Receiver Controller",
+                            "Name": "Codon",
+                            "Value Type": "String"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Microcontroller Config Parameter",
+                            "Value": "@Egg:Internal:Components:Field Packet Receiver Listen Port",
+                            "Name": "Listen Port",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Microcontroller Config Parameter",
+                            "Value": "@Egg:Internal:Components:Field Packet Receiver Field Packets Directory",
+                            "Name": "Field Packets Directory",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Microcontroller Config Parameter",
+                            "Value": "@Egg:Internal:Components:Field Packet Receiver Accepted Packet Types",
+                            "Name": "Accepted Packet Types",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Microcontroller Config Parameter",
+                            "Value": "@Egg:Internal:Components:Field Packet Receiver Secret File",
+                            "Name": "Secret File",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Microcontroller Config Parameter",
+                            "Value": "@Egg:Internal:Components:Field Packet Receiver Maximum Packet Megabytes",
+                            "Name": "Maximum Packet Megabytes",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Microcontroller Config Parameter",
+                            "Value": "@Egg:Internal:Components:Field Packet Receiver Processing Queue Position",
+                            "Name": "Processing Queue Position",
+                            "Value Type": "Dene Pointer"
+                        }
+                    ],
+                    "Name": "Field Packet Receiver Controller Config Parameter List"
+                },
+                {
+                    "Target": "@Egg:Internal:Components",
+                    "DeneWords": [
+                        {
+                            "Required": true,
+                            "Value": "Field Packet Receiver Controller",
+                            "Name": "Codon",
+                            "Value Type": "String"
+                        },
+                        {
+                            "Required": true,
+                            "Value": 8095,
+                            "Name": "Listen Port",
+                            "Value Type": "int"
+                        }
+                    ],
+                    "Name": "Field Packet Receiver Listen Port"
+                },
+                {
+                    "Target": "@Egg:Internal:Components",
+                    "DeneWords": [
+                        {
+                            "Required": true,
+                            "Value": "Field Packet Receiver Controller",
+                            "Name": "Codon",
+                            "Value Type": "String"
+                        },
+                        {
+                            "Required": true,
+                            "Value": "/home/pi/Teleonome/FieldPackets",
+                            "Name": "Field Packets Directory",
+                            "Value Type": "String"
+                        }
+                    ],
+                    "Name": "Field Packet Receiver Field Packets Directory"
+                },
+                {
+                    "Target": "@Egg:Internal:Components",
+                    "DeneWords": [
+                        {
+                            "Required": true,
+                            "Value": "Field Packet Receiver Controller",
+                            "Name": "Codon",
+                            "Value Type": "String"
+                        },
+                        {
+                            "Required": true,
+                            "Value": "SoilVisit",
+                            "Name": "Accepted Packet Types",
+                            "Value Type": "String"
+                        }
+                    ],
+                    "Name": "Field Packet Receiver Accepted Packet Types"
+                },
+                {
+                    "Target": "@Egg:Internal:Components",
+                    "DeneWords": [
+                        {
+                            "Required": true,
+                            "Value": "Field Packet Receiver Controller",
+                            "Name": "Codon",
+                            "Value Type": "String"
+                        },
+                        {
+                            "Required": true,
+                            "Value": "",
+                            "Name": "Secret File",
+                            "Value Type": "String"
+                        }
+                    ],
+                    "Name": "Field Packet Receiver Secret File"
+                },
+                {
+                    "Target": "@Egg:Internal:Components",
+                    "DeneWords": [
+                        {
+                            "Required": true,
+                            "Value": "Field Packet Receiver Controller",
+                            "Name": "Codon",
+                            "Value Type": "String"
+                        },
+                        {
+                            "Required": true,
+                            "Value": 20,
+                            "Name": "Maximum Packet Megabytes",
+                            "Value Type": "int"
+                        }
+                    ],
+                    "Name": "Field Packet Receiver Maximum Packet Megabytes"
+                },
+                {
+                    "Target": "@Egg:Internal:Components",
+                    "DeneWords": [
+                        {
+                            "Required": true,
+                            "Value": "Field Packet Receiver Controller",
+                            "Name": "Codon",
+                            "Value Type": "String"
+                        },
+                        {
+                            "Required": true,
+                            "Value": 6,
+                            "Name": "Processing Queue Position",
+                            "Value Type": "int"
+                        }
+                    ],
+                    "Name": "Field Packet Receiver Processing Queue Position"
+                },
+                {
+                    "Target": "@Egg:Internal:Actuators",
+                    "Dene Type": "Actuator",
+                    "DeneWords": [
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Actuator Microcontroller Pointer",
+                            "Value": "@Egg:Internal:Components:Field Packet Receiver Controller",
+                            "Name": "Pointer to Microcontroller",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "Value": 1,
+                            "Name": "Execution Position",
+                            "Value Type": "int"
+                        },
+                        {
+                            "Required": true,
+                            "Value": true,
+                            "Name": "Active",
+                            "Value Type": "boolean"
+                        },
+                        {
+                            "Required": true,
+                            "Value": "Field Packet Receiver Actuator",
+                            "Name": "Codon",
+                            "Value Type": "String"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Action List",
+                            "Value": "@Egg:Internal:Actuators:Field Packet Receiver Actuator Actions",
+                            "Name": "@Egg:Internal:Actuators:Field Packet Receiver Actuator Actions",
+                            "Value Type": "Dene Pointer"
+                        }
+                    ],
+                    "Name": "Field Packet Receiver Actuator"
+                },
+                {
+                    "Target": "@Egg:Internal:Actuators",
+                    "Dene Type": "Action List",
+                    "DeneWords": [
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Action",
+                            "Value": "@Egg:Internal:Actuators:Field Packet Receiver Prepare Ingest",
+                            "Name": "Field Packet Receiver Actuator Actions",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "Value": "Field Packet Receiver Actuator",
+                            "Name": "Codon",
+                            "Value Type": "String"
+                        }
+                    ],
+                    "Name": "Field Packet Receiver Actuator Actions"
+                },
+                {
+                    "Target": "@Egg:Internal:Actuators",
+                    "Dene Type": "Action",
+                    "DeneWords": [
+                        {
+                            "Required": true,
+                            "Value": "Field Packet Receiver Actuator",
+                            "Name": "Codon",
+                            "Value Type": "String"
+                        },
+                        {
+                            "Required": true,
+                            "Value": "Execution Point Post Pulse",
+                            "Name": "Execution Point",
+                            "Value Type": "String"
+                        },
+                        {
+                            "Required": true,
+                            "Value": true,
+                            "Name": "Active",
+                            "Value Type": "boolean"
+                        },
+                        {
+                            "Required": true,
+                            "Value": 1,
+                            "Name": "Evaluation Position",
+                            "Value Type": "int"
+                        },
+                        {
+                            "Required": true,
+                            "Value": "Ingest Field Packets",
+                            "Name": "Actuator Command Code True Expression",
+                            "Value Type": "String"
+                        },
+                        {
+                            "Required": true,
+                            "Value": "1==1",
+                            "Name": "Expression",
+                            "Value Type": "String"
+                        },
+                        {
+                            "Required": true,
+                            "Value": "Teleonome Code",
+                            "Name": "Code Type",
+                            "Value Type": "String"
+                        }
+                    ],
+                    "Name": "Field Packet Receiver Prepare Ingest"
+                },
+                {
+                    "Target": "@Egg:Internal:Actuators",
+                    "Dene Type": "Action",
+                    "DeneWords": [
+                        {
+                            "Required": true,
+                            "Value": "Field Packet Receiver Actuator",
+                            "Name": "Codon",
+                            "Value Type": "String"
+                        },
+                        {
+                            "Required": true,
+                            "Value": true,
+                            "Name": "Active",
+                            "Value Type": "boolean"
+                        },
+                        {
+                            "Required": true,
+                            "Value": 5,
+                            "Name": "Evaluation Position",
+                            "Value Type": "int"
+                        },
+                        {
+                            "Required": true,
+                            "Value": "Ingest Field Packets",
+                            "Name": "Actuator Command Code True Expression",
+                            "Value Type": "String"
+                        },
+                        {
+                            "Required": true,
+                            "Value": "1==1",
+                            "Name": "Expression",
+                            "Value Type": "String"
+                        },
+                        {
+                            "Required": true,
+                            "Value": "Teleonome Code",
+                            "Name": "Code Type",
+                            "Value Type": "String"
+                        }
+                    ],
+                    "Name": "Field Packet Receiver Ingest"
+                },
+                {
+                    "Target": "@Egg:Ingest Field Packets:Actions To Execute",
+                    "Dene Type": "Action List",
+                    "DeneWords": [
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Actuator Pointer",
+                            "Value": "@Egg:Internal:Actuators:Field Packet Receiver Actuator",
+                            "Name": "Field Packet Receiver Actuator",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Action",
+                            "Value": "@Egg:Internal:Actuators:Field Packet Receiver Ingest",
+                            "Name": "Field Packet Receiver Ingest",
+                            "Value Type": "Dene Pointer"
+                        }
+                    ],
+                    "Name": "Ingest Field Packets"
+                },
+                {
+                    "Target": "",
+                    "Dene Type": "Homeobox Index",
+                    "DeneWords": [
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Hox Dene Pointer",
+                            "Value": "@Sperm:Hypothalamus:Field Packet Receiver:Field Packet Receiver Controller",
+                            "Name": "Field Packet Receiver Controller",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Hox Dene Pointer",
+                            "Value": "@Sperm:Hypothalamus:Field Packet Receiver:Field Packet Receiver Controller Config Parameter List",
+                            "Name": "Field Packet Receiver Controller Config Parameter List",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Hox Dene Pointer",
+                            "Value": "@Sperm:Hypothalamus:Field Packet Receiver:Field Packet Receiver Listen Port",
+                            "Name": "Field Packet Receiver Listen Port",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Hox Dene Pointer",
+                            "Value": "@Sperm:Hypothalamus:Field Packet Receiver:Field Packet Receiver Field Packets Directory",
+                            "Name": "Field Packet Receiver Field Packets Directory",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Hox Dene Pointer",
+                            "Value": "@Sperm:Hypothalamus:Field Packet Receiver:Field Packet Receiver Accepted Packet Types",
+                            "Name": "Field Packet Receiver Accepted Packet Types",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Hox Dene Pointer",
+                            "Value": "@Sperm:Hypothalamus:Field Packet Receiver:Field Packet Receiver Secret File",
+                            "Name": "Field Packet Receiver Secret File",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Hox Dene Pointer",
+                            "Value": "@Sperm:Hypothalamus:Field Packet Receiver:Field Packet Receiver Maximum Packet Megabytes",
+                            "Name": "Field Packet Receiver Maximum Packet Megabytes",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Hox Dene Pointer",
+                            "Value": "@Sperm:Hypothalamus:Field Packet Receiver:Field Packet Receiver Processing Queue Position",
+                            "Name": "Field Packet Receiver Processing Queue Position",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Hox Dene Pointer",
+                            "Value": "@Sperm:Hypothalamus:Field Packet Receiver:Field Packet Receiver Actuator",
+                            "Name": "Field Packet Receiver Actuator",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Hox Dene Pointer",
+                            "Value": "@Sperm:Hypothalamus:Field Packet Receiver:Field Packet Receiver Actuator Actions",
+                            "Name": "Field Packet Receiver Actuator Actions",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Hox Dene Pointer",
+                            "Value": "@Sperm:Hypothalamus:Field Packet Receiver:Field Packet Receiver Prepare Ingest",
+                            "Name": "Field Packet Receiver Prepare Ingest",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Hox Dene Pointer",
+                            "Value": "@Sperm:Hypothalamus:Field Packet Receiver:Field Packet Receiver Ingest",
+                            "Name": "Field Packet Receiver Ingest",
+                            "Value Type": "Dene Pointer"
+                        },
+                        {
+                            "Required": true,
+                            "DeneWord Type": "Hox Dene Pointer",
+                            "Value": "@Sperm:Hypothalamus:Field Packet Receiver:Ingest Field Packets",
+                            "Name": "Ingest Field Packets",
+                            "Value Type": "Dene Pointer"
+                        }
+                    ],
+                    "Name": "Homeobox Index"
+                }
+            ],
+            "Name": "Field Packet Receiver"
+        }]
+    },
+    "Medula": {"Mutations": [{}]}
+}}
